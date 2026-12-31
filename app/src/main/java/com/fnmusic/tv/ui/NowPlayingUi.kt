@@ -399,6 +399,11 @@ private fun musicArtworkLabel(title: String): String {
     return if (trimmed.isEmpty() || trimmed.first().code < 128) "♪" else trimmed.first().toString()
 }
 
+// TV 版同步车机版最终形态；其他变体保持原尺寸，避免影响车机兼容构建。
+internal val NowPlayingBarHeight = if (BuildConfig.FLAVOR == "tv") 55.dp else 82.dp
+internal val NowPlayingBarBottomMargin = 14.dp
+internal val NowPlayingBarCoverSize = if (BuildConfig.FLAVOR == "tv") 40.dp else 52.dp
+
 @Composable
 internal fun NowPlayingBar(
     container: AuthenticatedAppDependencies,
@@ -417,7 +422,7 @@ internal fun NowPlayingBar(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(82.dp)
+            .height(NowPlayingBarHeight)
             .clip(barShape)
             .background(FnColors.BarBackground)
             .border(0.75.dp, FnColors.BarBorder, barShape),
@@ -449,7 +454,7 @@ internal fun NowPlayingBar(
                     NowPlayingCover(
                         container = container,
                         playback = playback,
-                        modifier = Modifier.size(52.dp),
+                        modifier = Modifier.size(NowPlayingBarCoverSize),
                         shape = RoundedCornerShape(8.dp),
                         fontSize = 22.sp,
                     )

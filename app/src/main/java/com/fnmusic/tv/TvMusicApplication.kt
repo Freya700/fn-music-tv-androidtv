@@ -6,6 +6,7 @@ import com.fnmusic.tv.car.CrashLogger
 import com.fnmusic.tv.core.data.repository.SessionRepository
 import com.fnmusic.tv.core.data.repository.MusicRepository
 import com.fnmusic.tv.core.data.preferences.AppPreferences
+import com.fnmusic.tv.core.model.preferences.ThemeMode
 import com.fnmusic.tv.core.playback.AudioDiskCache
 import com.fnmusic.tv.core.playback.PlaybackController
 import com.fnmusic.tv.core.data.local.LocalStore
@@ -28,7 +29,12 @@ class TvMusicApplication : Application() {
 internal class AppContainer(private val application: Application) : AppUiDependencies {
     private val localStore = LocalStore(application)
     override val sessionRepository = SessionRepository(application)
-    override val appPreferences = AppPreferences(application, localStore)
+    override val appPreferences = AppPreferences(application, localStore).also { preferences ->
+        // TV 版只保留手动主题；首次启动或读到旧的“跟随系统”时落成手动黑夜。
+        if (BuildConfig.FLAVOR == "tv" && preferences.state.value.themeMode == ThemeMode.System) {
+            preferences.setThemeMode(ThemeMode.Dark)
+        }
+    }
     override val musicRepository = MusicRepository(application, sessionRepository, appPreferences, localStore)
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     override val updateController: UpdateCoordinator = UpdateCoordinator(application, applicationScope)

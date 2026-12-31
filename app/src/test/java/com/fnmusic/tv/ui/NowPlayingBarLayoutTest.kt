@@ -1,6 +1,7 @@
 package com.fnmusic.tv.ui
 
 import androidx.compose.ui.unit.dp
+import com.fnmusic.tv.BuildConfig
 import kotlin.math.abs
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -33,5 +34,18 @@ class NowPlayingBarLayoutTest {
     fun `wider screens keep 50dp spacing while preserving the right third`() {
         assertTrue(abs(nowPlayingBarControlsGap(896.dp / 3f).value - 50f) <= 0.01f)
         assertTrue(abs(nowPlayingBarControlsGap(1152.dp / 3f).value - 50f) <= 0.01f)
+    }
+
+    @Test
+    fun `TV bottom bar matches car final dimensions while other variants stay unchanged`() {
+        if (BuildConfig.FLAVOR == "tv") {
+            assertTrue(abs(NowPlayingBarHeight.value - 55f) <= 0.01f)
+            assertTrue(abs((NowPlayingBarHeight + NowPlayingBarBottomMargin).value - 69f) <= 0.01f)
+            assertTrue(abs(NowPlayingBarCoverSize.value - 40f) <= 0.01f)
+        } else {
+            assertTrue(abs(NowPlayingBarHeight.value - 82f) <= 0.01f)
+            assertTrue(abs((NowPlayingBarHeight + NowPlayingBarBottomMargin).value - 96f) <= 0.01f)
+            assertTrue(abs(NowPlayingBarCoverSize.value - 52f) <= 0.01f)
+        }
     }
 }

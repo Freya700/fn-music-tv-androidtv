@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">飞牛音乐电视版</string>
-    <string name="app_brand_title">飞牛音乐-TV</string>
-    <string name="app_edition_subtitle">通用电视版 · %1$s（%2$d）</string>
+    <string name="app_name">飞牛音乐TV版</string>
+    <string name="app_brand_title">飞牛音乐TV版</string>
+    <string name="app_edition_subtitle">飞牛音乐TV版 · %1$s（%2$d）</string>
     <string name="app_edition_credit_tag">电视版</string>
 </resources>

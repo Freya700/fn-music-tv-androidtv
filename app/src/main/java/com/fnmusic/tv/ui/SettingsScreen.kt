@@ -84,7 +84,15 @@ internal fun SettingsScreen(container: AuthenticatedAppDependencies) {
     val bootAutoStartFocus = remember { FocusRequester() }
     val bootAutoPlayFocus = remember { FocusRequester() }
     val densityFocuses = remember { List(5) { FocusRequester() } }
-    val themeFocuses = remember { List(ThemeMode.entries.size) { FocusRequester() } }
+    val manualThemeOnly = BuildConfig.FLAVOR == "tv"
+    val themeModes = remember(manualThemeOnly) {
+        if (manualThemeOnly) {
+            ThemeMode.entries.filterNot { it == ThemeMode.System }
+        } else {
+            ThemeMode.entries.toList()
+        }
+    }
+    val themeFocuses = remember { List(themeModes.size) { FocusRequester() } }
     val testBootFocus = remember { FocusRequester() }
     val updateFocus = remember { FocusRequester() }
     var usage by remember { mutableStateOf(CacheUsage(artworkBytes = 0, indexBytes = 0)) }
@@ -112,7 +120,7 @@ internal fun SettingsScreen(container: AuthenticatedAppDependencies) {
         container.musicRepository.applyArtworkBudget()
         refreshUsage()
     }
-    val selectedThemeIndex = ThemeMode.entries.indexOf(preferences.themeMode)
+    val selectedThemeIndex = themeModes.indexOf(preferences.themeMode).coerceAtLeast(0)
     LaunchedEffect(Unit) {
         yield()
         runCatching { themeFocuses.getOrNull(selectedThemeIndex)?.requestFocus() ?: coverStyleFocus.requestFocus() }
@@ -163,7 +171,7 @@ internal fun SettingsScreen(container: AuthenticatedAppDependencies) {
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ThemeMode.entries.forEachIndexed { index, mode ->
+                            themeModes.forEachIndexed { index, mode ->
                                 SettingsChoiceButton(
                                     label = themeModeLabel(mode),
                                     selected = preferences.themeMode == mode,
@@ -181,7 +189,11 @@ internal fun SettingsScreen(container: AuthenticatedAppDependencies) {
                             }
                         }
                         Text(
-                            "跟随系统时随车机深浅色自动切换；手动选择立即生效",
+                            if (manualThemeOnly) {
+                                "手动选择立即生效"
+                            } else {
+                                "跟随系统时随车机深浅色自动切换；手动选择立即生效"
+                            },
                             color = FnColors.Muted,
                             fontSize = 10.sp,
                             lineHeight = 12.sp,
@@ -577,7 +589,11 @@ internal fun SettingsScreen(container: AuthenticatedAppDependencies) {
                     tag = stringResource(R.string.app_edition_credit_tag),
                     accent = true,
                     author = "Hydra",
-                    github = "github.com/Freya700/fn-music-tv-lynkcar",
+                    github = if (manualThemeOnly) {
+                        "github.com/Freya700/fn-music-tv-androidtv"
+                    } else {
+                        "github.com/Freya700/fn-music-tv-lynkcar"
+                    },
                 )
                 if (container.updateController.enabled) {
                     AboutDivider()

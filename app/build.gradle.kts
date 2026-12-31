@@ -116,8 +116,8 @@ android {
         }
         create("tv") {
             dimension = "distribution"
-            // 通用电视版：沿用上游通用包名，不参与小八车机兼容包（com.trim.music）的构建。
-            applicationId = "com.fnmusic.tv"
+            // TV 独立包名，不参与小八车机兼容包（com.trim.music）的构建。
+            applicationId = "com.trimtv.music"
             versionCode = managedTvVersionCode
             versionNameSuffix = "-tv"
             buildConfigField("boolean", "TV_SEARCH_FOCUS_FIX", "true")
