@@ -22,7 +22,8 @@ val managedVersionName = requireNotNull(versionProperties.getProperty("VERSION_N
 val managedTvVersionCode = requireNotNull(versionProperties.getProperty("TV_VERSION_CODE")) {
     "TV_VERSION_CODE is required in version.properties"
 }.toInt()
-val releaseSigningDirectory = file(System.getProperty("user.home")).resolve(".config/fn-music-tv")
+// TV 版使用独立 release 密钥目录，避免与车机版签名配置互相影响。
+val releaseSigningDirectory = file(System.getProperty("user.home")).resolve(".config/fn-music-tv-androidtv")
 val releaseKeystoreFile = providers.gradleProperty("fnMusicReleaseStoreFile").orNull
     ?.let(::file)
     ?: releaseSigningDirectory.resolve("release.jks")
