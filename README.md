@@ -12,9 +12,9 @@
 
 ## TV 版信息
 
-- 包名：`com.fnmusic.tv`（沿用上游通用包名）
-- 应用名称：`飞牛音乐电视版`
-- 启动页标题：`飞牛音乐-TV`
+- 包名：`com.trimtv.music`（TV 独立包名）
+- 应用名称：`飞牛音乐TV版`
+- 启动页标题：`飞牛音乐TV版`
 - 版本：`1.1.17-tv`（versionCode `43`）
 - 最低 Android：API 23；targetSdk / compileSdk：36
 - 默认分支：`main`
@@ -26,25 +26,27 @@
 
 ### 直接安装
 
-1. 打开 [Releases](https://github.com/Freya700/fn-music-tv-androidtv/releases) 页面，下载当前版本安装包：
-   [fn-music-tv-1.1.17-tv-debug.apk](https://github.com/Freya700/fn-music-tv-androidtv/releases/download/v1.1.17-tv/fn-music-tv-1.1.17-tv-debug.apk)
+1. 打开 [飞牛音乐TV版 1.1.17 Release](https://github.com/Freya700/fn-music-tv-androidtv/releases/tag/v1.1.17-tv)，下载当前版本安装包：
+   [fn-music-tv-1.1.17.apk](https://github.com/Freya700/fn-music-tv-androidtv/releases/download/v1.1.17-tv/fn-music-tv-1.1.17.apk)
 2. 在 Android TV 上允许当前文件管理器或安装器安装未知来源应用。
 3. 打开下载的 APK 并安装。
 
 也可以使用 ADB 覆盖安装：
 
 ```sh
-adb install -r fn-music-tv-1.1.17-tv-debug.apk
+adb install -r fn-music-tv-1.1.17.apk
 ```
 
-当前发布包使用 Android Debug 签名，适合侧载和个人安装；本仓库不包含任何签名密钥。若电视上已经安装过本 TV 版的旧包，同包名、同签名下可直接覆盖安装。
+当前发布包使用 Android Debug 签名，适合侧载和个人安装；本仓库不包含任何签名密钥。
 
-> 注意：TV 版使用上游通用包名 `com.fnmusic.tv`。如果电视上已安装上游「回声台」的正式版且签名不同，需要先卸载原包，再安装本 TV 版。
+> **TV 版从旧包名切换为 `com.trimtv.music` 后，安装前必须卸载旧 TV 版。**
+>
+> 旧 TV 版包名为 `com.fnmusic.tv`，与新包名不同，无法覆盖安装。请先卸载旧 TV 版（会清除登录状态和设置），再安装 `fn-music-tv-1.1.17.apk`。同一 Release 中的旧附件 `fn-music-tv-1.1.17-tv-debug.apk` 为旧包名历史版本，不再维护。新包名与上游「回声台」不再冲突。
 
 ### 启动与使用
 
-1. 在 Android TV 的“应用”列表或 Leanback 启动器中打开 **飞牛音乐电视版**。
-2. 启动页会显示 **飞牛音乐-TV**。
+1. 在 Android TV 的“应用”列表或 Leanback 启动器中打开 **飞牛音乐TV版**。
+2. 启动页会显示 **飞牛音乐TV版**。
 3. 首次启动需要填写 NAS 地址或 FNID、账号和密码登录；本应用不内置任何服务器或账号。
 4. 登录后可用遥控器方向键移动焦点、确认键选择；搜索框输入完成并收起键盘后，按遥控器向下键即可进入下方搜索结果列表。
 5. 在搜索结果中上下键浏览歌曲，确认键即可选择并播放。
@@ -67,7 +69,10 @@ TV 版使用独立的 `tv` product flavor 和主清单，不使用小八桌面�
 
 ## 本仓库的 TV 版改动
 
-- 独立 `tv` 构建变体：包名 `com.fnmusic.tv`、应用名 `飞牛音乐电视版`、启动页标题 `飞牛音乐-TV`。
+- 独立 `tv` 构建变体：包名 `com.trimtv.music`、应用名 `飞牛音乐TV版`、启动页标题 `飞牛音乐TV版`。
+- 主题模式只保留“白天 / 黑夜”手动切换，移除“跟随系统”入口；首次启动默认手动“黑夜”。
+- 设置页关于区块的维护仓库地址指向本 TV 仓库。
+- 底部播放栏同步车机版尺寸：高度 55dp、封面 40dp、页面底部预留 69dp。
 - 修复搜索页输入完成、键盘收起后，遥控器向下无法选中歌曲的问题：
   - 键盘收起后按向下键，焦点显式进入搜索结果的首个可选条目；
   - 搜索结果仍使用原有列表滚动，方向键上下浏览，确认键播放；
